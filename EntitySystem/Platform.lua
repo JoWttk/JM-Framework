@@ -359,6 +359,20 @@ function Platform.new(x, y, w, h, color, texture, tag, canCollide, alpha, visibl
         return self
     end
 
+    function platform:isSomethingInsideThatShit()
+        for _, other in ipairs(Platform.list) do
+            if other ~= self
+                and other.x >= self.x
+                and other.y >= self.y
+                and other.x + other.w <= self.x + self.w
+                and other.y + other.h <= self.y + self.h then
+                return true
+            end
+        end
+
+        return false
+    end
+
     table.insert(Platform.list, platform)
     Platform._sortedDirty = true
     return platform
